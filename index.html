@@ -1,4 +1,5 @@
 <!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,21 +9,33 @@
 
 <body>
 <nav>
-  <a href="#directory">Directory</a>
+    <a href="#directory">Directory</a>
 </nav>
 
-  <h1>Campus Pulse</h1>
-  <p>Find study areas, computer labs, printers, and cafeterias on campus.</p>
-  <section id="directory">
-  <h2>Resource Directory</h2>
+<h1>Campus Pulse</h1>
+<p>Find study areas, computer labs, printers, and cafeterias on campus.</p>
 
-  <article class="resource-card">>
+<section id="directory">
+<h2>Resource Directory</h2>
+<label for="resource-search">Search by name</label>
+<input type="search" id="resource-search" placeholder="e.g. Library">
+<div class="resource-list">
+  <article class="resource-card">
   <h3>Library Quiet Room</h3>
   <p>Study Area · Library</p>
   <p>A quiet space with individual desks and power outlets.</p>
 </article>
 
+<article class="resource-card">
+  <h3>Science Open Lab</h3>
+  <p>Computer Lab · Science Hall</p>
+  <p>A shared lab with 24 computers for coursework.</p>
+</article>
+</div>
+
 </section>
+
+<script src="script.js"></script>
 </body>
 
 </html>
