@@ -10,6 +10,7 @@
 <body>
 <nav>
     <a href="#directory">Directory</a>
+    <a href="#campus-map">Campus Map</a>
 </nav>
 
 <h1>Campus Pulse</h1>
@@ -30,19 +31,27 @@
 </select>
 
 <div class="resource-list">
-<article class="resource-card" data-category="study-area">
-<h3>Library Quiet Room</h3>
+<article class="resource-card" data-category="study-area" data-building="library">
+  <h3>Library Quiet Room</h3>
   <p>Study Area · Library</p>
   <p>A quiet space with individual desks and power outlets.</p>
 </article>
 
-<article class="resource-card" data-category="computer-lab">
-<h3>Science Open Lab</h3>
+<article class="resource-card" data-category="computer-lab" data-building="science-hall">
+  <h3>Science Open Lab</h3>
   <p>Computer Lab · Science Hall</p>
   <p>A shared lab with 24 computers for coursework.</p>
 </article>
 </div>
+<p id="no-results" hidden>No resources match your filters.</p>
 
+</section>
+
+<section id="campus-map">
+  <h2>Campus Map</h2>
+<button type="button" data-building="library">Library</button>
+<button type="button" data-building="science-hall">Science Hall</button>
+<button type="button" data-building="">All buildings</button>
 </section>
 
 <script src="script.js"></script>
