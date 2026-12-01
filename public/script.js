@@ -90,13 +90,9 @@ for (const button of mapButtons) {
   buildingStatus.textContent = "Showing: " + button.textContent;
 } 
     filterResources();
+    window.location.hash = "directory";
   });
 
-button.addEventListener("click", function () {
-  selectedBuilding = button.dataset.building;
-  filterResources();
-  window.location.hash = "directory";
-});
 }
 const printerForm = document.getElementById("printer-report-form");
 const printerCondition = document.getElementById("printer-condition");
