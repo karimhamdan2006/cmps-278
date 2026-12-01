@@ -19,15 +19,25 @@
 <h2>Resource Directory</h2>
 <label for="resource-search">Search by name</label>
 <input type="search" id="resource-search" placeholder="e.g. Library">
+
+<label for="category-filter">Category</label>
+<select id="category-filter">
+  <option value="">All categories</option>
+  <option value="study-area">Study Area</option>
+  <option value="computer-lab">Computer Lab</option>
+  <option value="printer">Printer</option>
+  <option value="cafeteria">Cafeteria</option>
+</select>
+
 <div class="resource-list">
-  <article class="resource-card">
-  <h3>Library Quiet Room</h3>
+<article class="resource-card" data-category="study-area">
+<h3>Library Quiet Room</h3>
   <p>Study Area · Library</p>
   <p>A quiet space with individual desks and power outlets.</p>
 </article>
 
-<article class="resource-card">
-  <h3>Science Open Lab</h3>
+<article class="resource-card" data-category="computer-lab">
+<h3>Science Open Lab</h3>
   <p>Computer Lab · Science Hall</p>
   <p>A shared lab with 24 computers for coursework.</p>
 </article>
