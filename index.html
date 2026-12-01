@@ -11,6 +11,7 @@
 <nav>
     <a href="#directory">Directory</a>
     <a href="#campus-map">Campus Map</a>
+    <a href="#dashboard">Dashboard</a>
 </nav>
 
 <h1>Campus Pulse</h1>
@@ -30,6 +31,7 @@
   <option value="cafeteria">Cafeteria</option>
 </select>
 
+<p id="building-status" role="status">Showing all buildings</p>
 <div class="resource-list">
 <article class="resource-card" data-category="study-area" data-building="library">
   <h3>Library Quiet Room</h3>
@@ -42,6 +44,39 @@
   <p>Computer Lab · Science Hall</p>
   <p>A shared lab with 24 computers for coursework.</p>
 </article>
+
+<article class="resource-card" data-category="printer" data-building="library">
+  <h3>Library Print Station</h3>
+  <p>Printer · Library</p>
+  <p>A self-service printer near the entrance.</p>
+
+  <details>
+  <summary>View printer details</summary>
+  <p><strong>Features:</strong> Black-and-white and double-sided printing</p>
+  <p><strong>Estimated status:</strong> Unknown</p>
+
+  <form id="printer-report-form">
+  <h4>Report printer condition</h4>
+
+  <label for="printer-condition">Condition</label>
+  <select id="printer-condition" name="condition" required>
+    <option value="">Choose a condition</option>
+    <option value="Working">Working</option>
+    <option value="Busy">Busy</option>
+    <option value="Out of Order">Out of Order</option>
+  </select>
+
+  <p>
+    <label for="printer-comment">Comment (optional)</label><br>
+    <textarea id="printer-comment" name="comment" rows="3"></textarea>
+  </p>
+
+<button type="submit">Preview report</button>
+<p id="printer-report-preview" role="status"></p>
+</form>
+</details>
+</article>
+
 </div>
 <p id="no-results" hidden>No resources match your filters.</p>
 
@@ -56,6 +91,12 @@
 <button type="button" data-building="">All buildings</button>
 </section>
 
+<section id="dashboard">
+  <h2>Dashboard</h2>
+  <p>Resources in the directory: <strong id="resource-count"></strong></p>
+  <p>Active reports: <strong id="active-report-count">—</strong></p>
+<p>Resources with recent reports: <strong id="recent-resource-count">—</strong></p>
+</section>
 <script src="script.js"></script>
 </body>
 
