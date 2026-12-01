@@ -93,9 +93,23 @@
 
 <section id="dashboard">
   <h2>Dashboard</h2>
+  <p><small>Sample dashboard data</small></p>
   <p>Resources in the directory: <strong id="resource-count"></strong></p>
-  <p>Active reports: <strong id="active-report-count">—</strong></p>
-<p>Resources with recent reports: <strong id="recent-resource-count">—</strong></p>
+  <p>Active reports: <strong id="active-report-count">-</strong></p>
+<p>Resources with recent reports: <strong id="recent-resource-count">-</strong></p>
+<h3>Resource conditions</h3>
+
+<p>
+  <label for="favorable-bar">Favorable resources</label>
+  <meter id="favorable-bar" min="0" max="3" value="0"></meter>
+  <strong id="favorable-count">-</strong>
+</p>
+
+<p>
+  <label for="unfavorable-bar">Unfavorable resources</label>
+  <meter id="unfavorable-bar" min="0" max="3" value="0"></meter>
+  <strong id="unfavorable-count">-</strong>
+</p>
 </section>
 <script src="script.js"></script>
 </body>

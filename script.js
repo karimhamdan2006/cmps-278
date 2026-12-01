@@ -66,3 +66,36 @@ printerForm.addEventListener("submit", function (event) {
 
 const resourceCount = document.getElementById("resource-count");
 resourceCount.textContent = cards.length;
+
+function updateConditionChart(total, favorable, unfavorable) {
+  const favorableBar = document.getElementById("favorable-bar");
+  const unfavorableBar = document.getElementById("unfavorable-bar");
+
+  const maximum = Math.max(total, 1);
+  favorableBar.max = maximum;
+  unfavorableBar.max = maximum;
+
+  favorableBar.value = favorable;
+  unfavorableBar.value = unfavorable;
+
+  document.getElementById("favorable-count").textContent = favorable;
+  document.getElementById("unfavorable-count").textContent = unfavorable;
+}
+
+function showDashboard(data) {
+  resourceCount.textContent = data.activeResources;
+  document.getElementById("active-report-count").textContent = data.activeReports;
+  document.getElementById("recent-resource-count").textContent = data.observedResources;
+
+  updateConditionChart(data.activeResources, data.favorable, data.unfavorable);
+}
+
+const sampleDashboard = {
+  activeResources: cards.length,
+  activeReports: 4,
+  observedResources: 3,
+  favorable: 1,
+  unfavorable: 2
+};
+
+showDashboard(sampleDashboard);
