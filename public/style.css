@@ -35,3 +35,36 @@ body {
   padding: 12px 16px;
   cursor: pointer;
 }
+
+.resource-list {
+  margin-top: 12px;
+  align-items: flex-start;
+}
+
+.resource-card {
+  box-sizing: border-box;
+}
+
+.resource-card textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .resource-list {
+    flex-direction: column;
+  }
+
+  .resource-card {
+    width: 100%;
+    max-width: none;
+  }
+
+  #resource-search,
+  #category-filter {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 4px 0 12px;
+  }
+}
