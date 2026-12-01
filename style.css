@@ -15,3 +15,23 @@ body {
   flex-wrap: wrap;
   gap: 16px;
 }
+
+.map-buildings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  max-width: 400px;
+  padding: 24px;
+  margin-bottom: 12px;
+  background-color: #e2eedc;
+  border: 1px solid #b9ccbf;
+  border-radius: 8px;
+}
+
+.map-buildings button {
+  background-color: white;
+  border: 1px solid #59745e;
+  border-radius: 6px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
