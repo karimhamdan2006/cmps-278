@@ -438,3 +438,18 @@ nav a:hover {
   font: inherit;
   cursor: pointer;
 }
+
+#sample-vote button {
+  padding: 8px 14px;
+  border: 1px solid #702b3b;
+  border-radius: 8px;
+  background-color: white;
+  color: #702b3b;
+  font: inherit;
+  cursor: pointer;
+}
+
+#sample-vote button[aria-pressed="true"] {
+  background-color: #702b3b;
+  color: white;
+}

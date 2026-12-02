@@ -250,3 +250,20 @@ async function loadDashboard() {
 }
 
 loadDashboard();
+
+const voteButtons = document.querySelectorAll("#sample-vote button");
+const voteCount = document.getElementById("sample-vote-count");
+
+for (const button of voteButtons) {
+  button.addEventListener("click", function () {
+    for (const option of voteButtons) {
+      option.setAttribute("aria-pressed", String(option === button));
+    }
+
+    if (button.dataset.vote === "confirm") {
+      voteCount.textContent = "1 confirm · 0 disputes";
+    } else {
+      voteCount.textContent = "0 confirms · 1 dispute";
+    }
+  });
+}
