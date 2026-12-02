@@ -1,161 +1,157 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Campus Pulse</title>
-  <link rel="stylesheet" href="style.css">
-</head>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Pulse</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
 
-<body>
-<nav>
-    <a href="#directory">Directory</a>
-    <a href="#campus-map">Campus Map</a>
-    <a href="#dashboard">Dashboard</a>
-</nav>
+  <body>
+    <nav>
+      <a href="#directory">Directory</a>
+      <a href="#campus-map">Campus Map</a>
+      <a href="#dashboard">Dashboard</a>
+    </nav>
 
-<header class="page-heading">
-  <h1>Campus Pulse</h1>
-  <p>Find study spaces, computer labs, printers, and places to eat.</p>
-</header>
+    <header class="page-heading">
+      <h1>Campus Pulse</h1>
+      <p>Find study spaces, computer labs, printers, and places to eat.</p>
+    </header>
 
-<section id="directory">
-<h2>Resource Directory</h2>
-<div class="directory-filters">
-  <div>
-    <label for="resource-search">Search by name</label>
-    <input type="search" id="resource-search" placeholder="e.g. Library">
-  </div>
+    <section id="directory">
+      <h2>Resource Directory</h2>
+      <div class="directory-filters">
+        <div>
+          <label for="resource-search">Search by name</label>
+          <input type="search" id="resource-search" placeholder="e.g. Library">
+        </div>
 
-  <div>
-    <label for="category-filter">Category</label>
-    <select id="category-filter">
-      <option value="">All categories</option>
-      <option value="study-area">Study Area</option>
-      <option value="computer-lab">Computer Lab</option>
-      <option value="printer">Printer</option>
-      <option value="cafeteria">Cafeteria</option>
-    </select>
-  </div>
-</div>
+        <div>
+          <label for="category-filter">Category</label>
+          <select id="category-filter">
+            <option value="">All categories</option>
+            <option value="study-area">Study Area</option>
+            <option value="computer-lab">Computer Lab</option>
+            <option value="printer">Printer</option>
+            <option value="cafeteria">Cafeteria</option>
+          </select>
+        </div>
+      </div>
 
-<p id="building-status" role="status">Showing all buildings</p>
-<div class="resource-list">
-<article class="resource-card" data-category="study-area" data-building="library">
-  <h3>Library Quiet Room</h3>
-  <p>Study Area · Library</p>
-  <p>A quiet space with individual desks and power outlets.</p>
-</article>
+      <p id="building-status" role="status">Showing all buildings</p>
+      <div class="resource-list">
+        <article class="resource-card" data-category="study-area" data-building="library">
+          <h3>Library Quiet Room</h3>
+          <p>Study Area · Library</p>
+          <p>A quiet space with individual desks and power outlets.</p>
+        </article>
 
-<article class="resource-card" data-category="computer-lab" data-building="science-hall">
-  <h3>Science Open Lab</h3>
-  <p>Computer Lab · Science Hall</p>
-  <p>A shared lab with 24 computers for coursework.</p>
-</article>
+        <article class="resource-card" data-category="computer-lab" data-building="science-hall">
+          <h3>Science Open Lab</h3>
+          <p>Computer Lab · Science Hall</p>
+          <p>A shared lab with 24 computers for coursework.</p>
+        </article>
 
-<article class="resource-card" data-category="printer" data-building="library">
-  <h3>Library Print Station</h3>
-  <p>Printer · Library</p>
-  <p>A self-service printer near the entrance.</p>
+        <article class="resource-card" data-category="printer" data-building="library">
+          <h3>Library Print Station</h3>
+          <p>Printer · Library</p>
+          <p>A self-service printer near the entrance.</p>
 
-  <details>
-  <summary>View printer details</summary>
-  <p><strong>Features:</strong> Black-and-white and double-sided printing</p>
-  <p><strong>Estimated status:</strong> Unknown</p>
-  <div class="printer-detail-layout">
-  <div class="printer-reports">
-  <p><small>Sample reports for the preview</small></p>
+          <details>
+            <summary>View printer details</summary>
+            <p><strong>Features:</strong> Black-and-white and double-sided printing</p>
+            <p><strong>Estimated status:</strong> Unknown</p>
+            <div class="printer-detail-layout">
+              <div class="printer-reports">
+                <p><small>Sample reports for the preview</small></p>
 
-  <h4>Recent reports</h4>
-  <ul>
-    <li><strong>Working</strong> · 10 minutes ago - Printed two pages successfully.</li>
-  </ul>
+                <h4>Recent reports</h4>
+                <ul>
+                  <li><strong>Working</strong> · 10 minutes ago - Printed two pages successfully.</li>
+                </ul>
 
-  <div id="sample-vote">
-  <p><small>Voting preview · votes reset on refresh</small></p>
-  <button type="button" data-vote="confirm" aria-pressed="false">Confirm</button>
-  <button type="button" data-vote="dispute" aria-pressed="false">Dispute</button>
-  <p id="sample-vote-count" role="status">0 confirms · 0 disputes</p>
-</div>
+                <div id="sample-vote">
+                  <p><small>Voting preview · votes reset on refresh</small></p>
+                  <button type="button" data-vote="confirm" aria-pressed="false">Confirm</button>
+                  <button type="button" data-vote="dispute" aria-pressed="false">Dispute</button>
+                  <p id="sample-vote-count" role="status">0 confirms · 0 disputes</p>
+                </div>
 
-  <h4>Report history</h4>
-  <ul>
-    <li><strong>Busy</strong> · 3 hours ago - There was a queue.</li>
-  </ul>
+                <h4>Report history</h4>
+                <ul>
+                  <li><strong>Busy</strong> · 3 hours ago - There was a queue.</li>
+                </ul>
+              </div>
 
-</div>
+              <form id="printer-report-form">
+                <h4>Report printer condition</h4>
 
-  <form id="printer-report-form">
-  <h4>Report printer condition</h4>
+                <label for="printer-condition">Condition</label>
+                <select id="printer-condition" name="condition" required>
+                  <option value="">Choose a condition</option>
+                  <option value="Working">Working</option>
+                  <option value="Busy">Busy</option>
+                  <option value="Out of Order">Out of Order</option>
+                </select>
 
-  <label for="printer-condition">Condition</label>
-  <select id="printer-condition" name="condition" required>
-    <option value="">Choose a condition</option>
-    <option value="Working">Working</option>
-    <option value="Busy">Busy</option>
-    <option value="Out of Order">Out of Order</option>
-  </select>
+                <p>
+                  <label for="printer-comment">Comment (optional)</label><br>
+                  <textarea id="printer-comment" name="comment" rows="3"></textarea>
+                </p>
 
-  <p>
-    <label for="printer-comment">Comment (optional)</label><br>
-    <textarea id="printer-comment" name="comment" rows="3"></textarea>
-  </p>
+                <button type="submit">Preview report</button>
+                <p id="printer-report-preview" role="status"></p>
+              </form>
+            </div>
+          </details>
+        </article>
+      </div>
+      <p id="no-results" hidden>No resources match your filters.</p>
+    </section>
 
-<button type="submit">Preview report</button>
-<p id="printer-report-preview" role="status"></p>
-</form>
-</div>
-</details>
-</article>
+    <section id="campus-map">
+      <h2>Campus Map</h2>
+      <p>Choose a building to see its resources in the directory.</p>
 
-</div>
-<p id="no-results" hidden>No resources match your filters.</p>
+      <div class="map-buildings">
+        <button type="button" data-building="library">Library</button>
+        <button type="button" data-building="science-hall">Science Hall</button>
+      </div>
+      <button type="button" data-building="">All buildings</button>
+    </section>
 
-</section>
+    <section id="dashboard">
+      <h2>Dashboard</h2>
+      <p id="dashboard-status" role="status">Showing sample dashboard data.</p>
+      <div class="dashboard-stats">
+        <div class="dashboard-stat">
+          <strong id="resource-count">-</strong>
+          <span>Resources in the directory</span>
+        </div>
+        <div class="dashboard-stat">
+          <strong id="active-report-count">-</strong>
+          <span>Active reports</span>
+        </div>
+        <div class="dashboard-stat">
+          <strong id="recent-resource-count">-</strong>
+          <span>Resources with recent reports</span>
+        </div>
+      </div>
+      <h3>Resource conditions</h3>
 
-<section id="campus-map">
-  <h2>Campus Map</h2>
-  <p>Choose a building to see its resources in the directory.</p>
+      <p class="condition-row">
+        <label for="favorable-bar">Favorable resources</label>
+        <meter id="favorable-bar" min="0" max="3" value="0"></meter>
+        <strong id="favorable-count">-</strong>
+      </p>
 
-  <div class="map-buildings">
-<button type="button" data-building="library">Library</button>
-<button type="button" data-building="science-hall">Science Hall</button>
-</div>
-<button type="button" data-building="">All buildings</button>
-</section>
-
-<section id="dashboard">
-  <h2>Dashboard</h2>
-  <p id="dashboard-status" role="status">Showing sample dashboard data.</p>
-  <div class="dashboard-stats">
-  <div class="dashboard-stat">
-    <strong id="resource-count">-</strong>
-    <span>Resources in the directory</span>
-  </div>
-  <div class="dashboard-stat">
-    <strong id="active-report-count">-</strong>
-    <span>Active reports</span>
-  </div>
-  <div class="dashboard-stat">
-    <strong id="recent-resource-count">-</strong>
-    <span>Resources with recent reports</span>
-  </div>
-</div>
-<h3>Resource conditions</h3>
-
-<p class="condition-row">
-  <label for="favorable-bar">Favorable resources</label>
-  <meter id="favorable-bar" min="0" max="3" value="0"></meter>
-  <strong id="favorable-count">-</strong>
-</p>
-
-<p class="condition-row">
-  <label for="unfavorable-bar">Unfavorable resources</label>
-  <meter id="unfavorable-bar" min="0" max="3" value="0"></meter>
-  <strong id="unfavorable-count">-</strong>
-</p>
-</section>
-<script src="script.js"></script>
-</body>
-
+      <p class="condition-row">
+        <label for="unfavorable-bar">Unfavorable resources</label>
+        <meter id="unfavorable-bar" min="0" max="3" value="0"></meter>
+        <strong id="unfavorable-count">-</strong>
+      </p>
+    </section>
+    <script src="script.js"></script>
+  </body>
 </html>
