@@ -14,11 +14,28 @@
     <a href="#dashboard">Dashboard</a>
 </nav>
 
-<h1>Campus Pulse</h1>
-<p>Find study areas, computer labs, printers, and cafeterias on campus.</p>
+<header class="hero">
+  <div class="hero-intro">
+    <h1>Campus Pulse</h1>
+    <p>Find a quiet desk, an open computer, a printer, or a place to grab lunch.</p>
+    <a class="hero-link" href="#directory">Browse resources <span aria-hidden="true">↓</span></a>
+  </div>
+
+  <div class="hero-shortcuts">
+    <a href="#campus-map">
+      <strong>Campus Map <span aria-hidden="true">↗</span></strong>
+      <span>Find resources by building</span>
+    </a>
+    <a href="#dashboard">
+      <strong>Dashboard <span aria-hidden="true">↗</span></strong>
+      <span>See reports and resource conditions</span>
+    </a>
+  </div>
+</header>
 
 <section id="directory">
 <h2>Resource Directory</h2>
+<p>Choose a building to see its resources in the directory.</p>
 <label for="resource-search">Search by name</label>
 <input type="search" id="resource-search" placeholder="e.g. Library">
 
@@ -94,9 +111,20 @@
 <section id="dashboard">
   <h2>Dashboard</h2>
   <p id="dashboard-status" role="status">Showing sample dashboard data.</p>
-  <p>Resources in the directory: <strong id="resource-count"></strong></p>
-  <p>Active reports: <strong id="active-report-count">-</strong></p>
-<p>Resources with recent reports: <strong id="recent-resource-count">-</strong></p>
+  <div class="dashboard-stats">
+  <div class="dashboard-stat">
+    <strong id="resource-count">—</strong>
+    <span>Resources in the directory</span>
+  </div>
+  <div class="dashboard-stat">
+    <strong id="active-report-count">—</strong>
+    <span>Active reports</span>
+  </div>
+  <div class="dashboard-stat">
+    <strong id="recent-resource-count">—</strong>
+    <span>Resources with recent reports</span>
+  </div>
+</div>
 <h3>Resource conditions</h3>
 
 <p>
