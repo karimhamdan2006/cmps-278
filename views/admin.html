@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration | Campus Pulse</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" type="module"></script>
+</head>
+<body>
+  <nav aria-label="Campus navigation">
+    <a href="/#directory">Directory</a>
+    <a href="/#campus-map">Campus Map</a>
+    <a href="/#dashboard">Dashboard</a>
+  </nav>
+  <main>
+    <h1>Administration</h1>
+    <p>Resource changes and report moderation require the database integration.</p>
+    <button id="sign-out" type="button">Sign out</button>
+    <p id="session-status" role="status"></p>
+    <div class="admin-grid">
+      <form method="post" data-action="create">
+        <h2>Add resource</h2>
+        <label>Name <input name="name" maxlength="120" required></label>
+        <label>Category
+          <select name="category" required>
+            <option value="">Choose a category</option>
+            <option value="study-area">Study Area</option>
+            <option value="computer-lab">Computer Lab</option>
+            <option value="printer">Printer</option>
+            <option value="cafeteria">Cafeteria</option>
+          </select>
+        </label>
+        <label>Building <input name="building" maxlength="120" required></label>
+        <label>Description <textarea name="description" maxlength="1000" required></textarea></label>
+        <label>Features <textarea name="features" maxlength="1000"></textarea></label>
+        <button type="submit">Add resource</button>
+        <p role="status"></p>
+      </form>
+      <form method="post" data-action="edit">
+        <h2>Edit resource</h2>
+        <p>Fill in the fields you want to update. Leave the others blank.</p>
+        <label>Resource ID <input name="id" inputmode="numeric" pattern="[1-9][0-9]*" required></label>
+        <label>Name <input name="name" maxlength="120"></label>
+        <label>Category
+          <select name="category">
+            <option value="">Keep current category</option>
+            <option value="study-area">Study Area</option>
+            <option value="computer-lab">Computer Lab</option>
+            <option value="printer">Printer</option>
+            <option value="cafeteria">Cafeteria</option>
+          </select>
+        </label>
+        <label>Building <input name="building" maxlength="120"></label>
+        <label>Description <textarea name="description" maxlength="1000"></textarea></label>
+        <label>Features <textarea name="features" maxlength="1000"></textarea></label>
+        <button type="submit">Save changes</button>
+        <p role="status"></p>
+      </form>
+      <form method="post" data-action="deactivate">
+        <h2>Deactivate resource</h2>
+        <label>Resource ID <input name="id" inputmode="numeric" pattern="[1-9][0-9]*" required></label>
+        <button type="submit">Deactivate</button>
+        <p role="status"></p>
+      </form>
+      <form method="post" data-action="moderate">
+        <h2>Moderate report</h2>
+        <label>Report ID <input name="id" inputmode="numeric" pattern="[1-9][0-9]*" required></label>
+        <label>Action
+          <select name="action" required>
+            <option value="">Choose an action</option>
+            <option value="hide">Hide</option>
+            <option value="restore">Restore</option>
+          </select>
+        </label>
+        <button type="submit">Apply action</button>
+        <p role="status"></p>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+main {
+  max-width: 70rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+form {
+  padding: 1rem;
+  border: 1px solid #b9ccbf;
+  border-radius: 8px;
+  background: #f1f7f3;
+}
+
+label {
+  display: block;
+  margin-bottom: .75rem;
+}
+
+input, select, textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: .25rem;
+  padding: .5rem;
+}
+
+button {
+  padding: .5rem 1rem;
+  border: 1px solid #59745e;
+  border-radius: 6px;
+  background: #e2eedc;
+  color: #18291d;
+}

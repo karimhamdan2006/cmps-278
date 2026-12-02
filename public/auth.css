@@ -1,0 +1,30 @@
+main {
+  box-sizing: border-box;
+  max-width: 30rem;
+  margin: 2rem auto;
+  padding: 1rem;
+  border: 1px solid #b9ccbf;
+  border-radius: 8px;
+  background: #f1f7f3;
+}
+
+label {
+  display: block;
+  margin: 0 0 1rem;
+}
+
+input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: .25rem;
+  padding: .5rem;
+}
+
+button {
+  padding: .5rem 1rem;
+  border: 1px solid #59745e;
+  border-radius: 6px;
+  background: #e2eedc;
+  color: #18291d;
+}
