@@ -71,6 +71,20 @@
   <summary>View printer details</summary>
   <p><strong>Features:</strong> Black-and-white and double-sided printing</p>
   <p><strong>Estimated status:</strong> Unknown</p>
+  <div class="printer-detail-layout">
+  <div class="printer-reports">
+  <p><small>Sample reports for the preview</small></p>
+
+  <h4>Recent reports</h4>
+  <ul>
+    <li><strong>Working</strong> · 10 minutes ago - Printed two pages successfully.</li>
+  </ul>
+
+  <h4>Report history</h4>
+  <ul>
+    <li><strong>Busy</strong> · 3 hours ago - There was a queue.</li>
+  </ul>
+</div>
 
   <form id="printer-report-form">
   <h4>Report printer condition</h4>
@@ -91,6 +105,7 @@
 <button type="submit">Preview report</button>
 <p id="printer-report-preview" role="status"></p>
 </form>
+</div>
 </details>
 </article>
 
@@ -113,15 +128,15 @@
   <p id="dashboard-status" role="status">Showing sample dashboard data.</p>
   <div class="dashboard-stats">
   <div class="dashboard-stat">
-    <strong id="resource-count">—</strong>
+    <strong id="resource-count">-</strong>
     <span>Resources in the directory</span>
   </div>
   <div class="dashboard-stat">
-    <strong id="active-report-count">—</strong>
+    <strong id="active-report-count">-</strong>
     <span>Active reports</span>
   </div>
   <div class="dashboard-stat">
-    <strong id="recent-resource-count">—</strong>
+    <strong id="recent-resource-count">-</strong>
     <span>Resources with recent reports</span>
   </div>
 </div>
