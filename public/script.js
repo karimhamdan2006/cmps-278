@@ -53,6 +53,98 @@ for (const resource of extraResources) {
   resourceList.append(card);
 }
 const cards = document.querySelectorAll(".resource-card");
+const reportConditions = {
+  "study-area": ["Quiet", "Moderate", "Crowded"],
+  "computer-lab": ["Available", "Limited", "Full"],
+  "printer": ["Working", "Busy", "Out of Order"],
+  "cafeteria": ["Short Wait", "Moderate Wait", "Long Wait"]
+};
+
+for (const card of cards) {
+  // The Library Print Station already has its own report form.
+  if (card.querySelector("#printer-report-form")) {
+    continue;
+  }
+
+  const resourceName = card.querySelector("h3").textContent;
+  let details = card.querySelector("details");
+
+  if (!details) {
+    details = document.createElement("details");
+
+    const summary = document.createElement("summary");
+    summary.textContent = "View details";
+
+    const status = document.createElement("p");
+    status.textContent = "Estimated status: Unknown";
+
+    details.append(summary, status);
+    card.append(details);
+  }
+
+  const recentHeading = document.createElement("h4");
+  recentHeading.textContent = "Recent reports";
+
+  const recentMessage = document.createElement("p");
+  recentMessage.textContent = "No recent reports in this preview.";
+
+  const historyHeading = document.createElement("h4");
+  historyHeading.textContent = "Report history";
+
+  const historyMessage = document.createElement("p");
+  historyMessage.textContent = "No report history in this preview.";
+
+  details.append(recentHeading, recentMessage, historyHeading, historyMessage);
+
+  const form = document.createElement("form");
+  form.className = "resource-report-form";
+
+  const heading = document.createElement("h4");
+  heading.textContent = "Report a condition for " + resourceName;
+
+  const conditionLabel = document.createElement("label");
+  conditionLabel.textContent = "Condition";
+
+  const condition = document.createElement("select");
+  condition.required = true;
+  condition.append(new Option("Choose a condition", ""));
+
+  for (const choice of reportConditions[card.dataset.category]) {
+    condition.append(new Option(choice, choice));
+  }
+
+  conditionLabel.append(condition);
+
+  const commentLabel = document.createElement("label");
+  commentLabel.textContent = "Comment (optional)";
+
+  const comment = document.createElement("textarea");
+  comment.rows = 3;
+  commentLabel.append(comment);
+
+  const button = document.createElement("button");
+  button.type = "submit";
+  button.textContent = "Preview report";
+
+  const preview = document.createElement("p");
+  preview.setAttribute("role", "status");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const commentText = comment.value.trim();
+    let message = "Preview only: " + condition.value;
+
+    if (commentText !== "") {
+      message += " — " + commentText;
+    }
+
+    preview.textContent = message;
+  });
+
+  form.append(heading, conditionLabel, commentLabel, button, preview);
+  details.append(form);
+}
 const noResults = document.getElementById("no-results");
 
 let selectedBuilding = "";

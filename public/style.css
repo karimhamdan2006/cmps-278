@@ -399,3 +399,42 @@ nav a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+.resource-report-form {
+  box-sizing: border-box;
+  max-width: 540px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #dfd4cb;
+  border-radius: 12px;
+  background-color: #faf2eb;
+}
+
+.resource-report-form h4 {
+  margin-top: 0;
+}
+
+.resource-report-form label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.resource-report-form select,
+.resource-report-form textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  font: inherit;
+}
+
+.resource-report-form button {
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #702b3b;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
