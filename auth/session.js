@@ -1,6 +1,7 @@
 const { randomBytes, timingSafeEqual } = require("node:crypto");
 const { jsonError } = require("./access");
 
+const sessionMaxAge = 8 * 60 * 60 * 1000;
 const cookieName = "campus_pulse.sid";
 const tokenFormat = /^[a-f0-9]{64}$/;
 
@@ -22,7 +23,7 @@ function createSessionMiddleware({ secret, store, production = false } = {}) {
       httpOnly: true,
       secure: production,
       sameSite: "lax",
-      maxAge: 8 * 60 * 60 * 1000
+      maxAge: sessionMaxAge
     }
   });
 }
@@ -56,4 +57,4 @@ function startAuthenticatedSession(req, user) {
   });
 }
 
-module.exports = { cookieName, createSessionMiddleware, csrfToken, requireCsrf, startAuthenticatedSession };
+module.exports = { cookieName, sessionMaxAge, createSessionMiddleware, csrfToken, requireCsrf, startAuthenticatedSession };

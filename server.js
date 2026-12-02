@@ -1,8 +1,11 @@
+const { once } = require("node:events");
 const path = require("node:path");
 const express = require("express");
 const { createSessionMiddleware } = require("./auth/session");
 const { jsonError } = require("./auth/access");
 const { mountPhaseOneRoutes } = require("./auth/routes");
+const { readDatabaseConfig, createDatabasePool } = require("./database/pool");
+const { createMySQLSessionStore } = require("./database/session-store");
 
 function createApp({
   secret = process.env.SESSION_SECRET,
@@ -33,10 +36,32 @@ function createApp({
   return app;
 }
 
-if (require.main === module) {
+async function startServer() {
+  const config = readDatabaseConfig();
+  const pool = config && createDatabasePool(config);
   const port = process.env.PORT || 3000;
-  createApp().listen(port, "127.0.0.1", () => {
-    console.log(`Campus Pulse is running at http://127.0.0.1:${port}`);
+  let sessionStore;
+
+  try {
+    if (pool) sessionStore = await createMySQLSessionStore(pool);
+    const server = createApp({ sessionStore }).listen(port, "127.0.0.1");
+    await once(server, "listening");
+    console.log(`Campus Pulse is running at http://127.0.0.1:${server.address().port}`);
+    console.log(sessionStore ? "Sessions use MySQL." : "Sessions use local development memory.");
+  } catch (error) {
+    try {
+      if (sessionStore) await sessionStore.close();
+    } finally {
+      if (pool) await pool.end();
+    }
+    throw error;
+  }
+}
+
+if (require.main === module) {
+  startServer().catch((error) => {
+    console.error("Campus Pulse could not start:", error.code || error.message);
+    process.exitCode = 1;
   });
 }
 

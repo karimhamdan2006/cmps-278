@@ -1,5 +1,6 @@
 const express = require("express");
 const path = require("node:path");
+const { createRateLimits } = require("./rate-limits");
 const { jsonError, sessionUser, requireAuth, requireAdmin } = require("./access");
 const { cookieName, csrfToken, requireCsrf } = require("./session");
 const { validateCredentials, validateResource, validateId, validateModeration } = require("./validation");
@@ -26,6 +27,8 @@ function pendingWrite(validate, needsId = false) {
 }
 
 function mountPhaseOneRoutes(app, { production }) {
+  const limits = createRateLimits();
+
   app.get("/signin", (req, res) => res.sendFile(path.join(views, "signin.html")));
   app.get("/register", (req, res) => res.sendFile(path.join(views, "register.html")));
   app.get("/admin", (req, res) => {
@@ -36,15 +39,15 @@ function mountPhaseOneRoutes(app, { production }) {
     return res.sendFile(path.join(views, "admin.html"));
   });
 
-  app.get("/api/session", (req, res) => {
+  app.get("/api/session", limits.newSession, (req, res) => {
     res.set("Cache-Control", "no-store");
     res.set("X-CSRF-Token", csrfToken(req));
     res.json({ user: sessionUser(req) });
   });
 
-  app.post("/api/auth/register", requireCsrf, parseJson, pendingWrite((body) => validateCredentials(body, true)));
-  app.post("/api/auth/login", requireCsrf, parseJson, pendingWrite(validateCredentials));
-  app.post("/api/auth/logout", requireAuth, requireCsrf, (req, res, next) => {
+  app.post("/api/auth/register", limits.credentials, requireCsrf, parseJson, pendingWrite((body) => validateCredentials(body, true)));
+  app.post("/api/auth/login", limits.credentials, requireCsrf, parseJson, pendingWrite(validateCredentials));
+  app.post("/api/auth/logout", requireAuth, limits.logout, requireCsrf, (req, res, next) => {
     req.session.destroy((error) => {
       if (error) return next(error);
       res.clearCookie(cookieName, { httpOnly: true, sameSite: "lax", secure: production, path: "/" });
