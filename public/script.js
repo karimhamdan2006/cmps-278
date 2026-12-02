@@ -53,6 +53,28 @@ for (const resource of extraResources) {
   resourceList.append(card);
 }
 const cards = document.querySelectorAll(".resource-card");
+for (const card of cards) {
+  const title = card.querySelector("h3");
+  const cardHeading = document.createElement("div");
+  cardHeading.className = "resource-heading";
+
+  const statusLabel = document.createElement("span");
+  statusLabel.className = "resource-status";
+  statusLabel.textContent = "Status: Unknown";
+
+  title.before(cardHeading);
+  cardHeading.append(title, statusLabel);
+}
+function showReportPreview(preview, prefix, condition, comment) {
+  let message = prefix + condition;
+  const commentText = comment.trim();
+
+  if (commentText !== "") {
+    message += " — " + commentText;
+  }
+
+  preview.textContent = message;
+}
 const reportConditions = {
   "study-area": ["Quiet", "Moderate", "Crowded"],
   "computer-lab": ["Available", "Limited", "Full"],
@@ -129,18 +151,10 @@ for (const card of cards) {
   const preview = document.createElement("p");
   preview.setAttribute("role", "status");
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const commentText = comment.value.trim();
-    let message = "Preview only: " + condition.value;
-
-    if (commentText !== "") {
-      message += " — " + commentText;
-    }
-
-    preview.textContent = message;
-  });
+ form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  showReportPreview(preview, "Preview only: ", condition.value, comment.value);
+});
 
   form.append(heading, conditionLabel, commentLabel, button, preview);
   details.append(form);
@@ -148,23 +162,27 @@ for (const card of cards) {
 const noResults = document.getElementById("no-results");
 
 let selectedBuilding = "";
+
 function filterResources() {
   const searchText = searchInput.value.trim().toLowerCase();
   const selectedCategory = categoryFilter.value;
   let matchCount = 0;
+
   for (const card of cards) {
     const name = card.querySelector("h3").textContent.toLowerCase();
     const matchesName = name.includes(searchText);
     const matchesCategory =
       selectedCategory === "" || card.dataset.category === selectedCategory;
-
     const matchesBuilding =
-    selectedBuilding === "" || card.dataset.building === selectedBuilding;
+      selectedBuilding === "" || card.dataset.building === selectedBuilding;
+
     card.hidden = !(matchesName && matchesCategory && matchesBuilding);
+
     if (!card.hidden) {
       matchCount++;
-}
+    }
   }
+
   noResults.hidden = matchCount > 0;
 }
 
@@ -176,15 +194,16 @@ const mapButtons = document.querySelectorAll("#campus-map button");
 for (const button of mapButtons) {
   button.addEventListener("click", function () {
     selectedBuilding = button.dataset.building;
-   if (selectedBuilding === "") {
-  buildingStatus.textContent = "Showing all buildings";
-} else {
-  buildingStatus.textContent = "Showing: " + button.textContent;
-} 
+
+    if (selectedBuilding === "") {
+      buildingStatus.textContent = "Showing all buildings";
+    } else {
+      buildingStatus.textContent = "Showing: " + button.textContent;
+    }
+
     filterResources();
     window.location.hash = "directory";
   });
-
 }
 const printerForm = document.getElementById("printer-report-form");
 const printerCondition = document.getElementById("printer-condition");
@@ -193,15 +212,12 @@ const reportPreview = document.getElementById("printer-report-preview");
 
 printerForm.addEventListener("submit", function (event) {
   event.preventDefault();
-
-  let message = "Condition: " + printerCondition.value;
-  const comment = printerComment.value.trim();
-
-  if (comment !== "") {
-    message += " — " + comment;
-  }
-
-  reportPreview.textContent = message;
+  showReportPreview(
+    reportPreview,
+    "Condition: ",
+    printerCondition.value,
+    printerComment.value
+  );
 });
 
 const resourceCount = document.getElementById("resource-count");

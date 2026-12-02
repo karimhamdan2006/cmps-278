@@ -14,39 +14,30 @@
     <a href="#dashboard">Dashboard</a>
 </nav>
 
-<header class="hero">
-  <div class="hero-intro">
-    <h1>Campus Pulse</h1>
-    <p>Find a quiet desk, an open computer, a printer, or a place to grab lunch.</p>
-    <a class="hero-link" href="#directory">Browse resources <span aria-hidden="true">↓</span></a>
-  </div>
-
-  <div class="hero-shortcuts">
-    <a href="#campus-map">
-      <strong>Campus Map <span aria-hidden="true">↗</span></strong>
-      <span>Find resources by building</span>
-    </a>
-    <a href="#dashboard">
-      <strong>Dashboard <span aria-hidden="true">↗</span></strong>
-      <span>See reports and resource conditions</span>
-    </a>
-  </div>
+<header class="page-heading">
+  <h1>Campus Pulse</h1>
+  <p>Find study spaces, computer labs, printers, and places to eat.</p>
 </header>
 
 <section id="directory">
 <h2>Resource Directory</h2>
-<p>Choose a building to see its resources in the directory.</p>
-<label for="resource-search">Search by name</label>
-<input type="search" id="resource-search" placeholder="e.g. Library">
+<div class="directory-filters">
+  <div>
+    <label for="resource-search">Search by name</label>
+    <input type="search" id="resource-search" placeholder="e.g. Library">
+  </div>
 
-<label for="category-filter">Category</label>
-<select id="category-filter">
-  <option value="">All categories</option>
-  <option value="study-area">Study Area</option>
-  <option value="computer-lab">Computer Lab</option>
-  <option value="printer">Printer</option>
-  <option value="cafeteria">Cafeteria</option>
-</select>
+  <div>
+    <label for="category-filter">Category</label>
+    <select id="category-filter">
+      <option value="">All categories</option>
+      <option value="study-area">Study Area</option>
+      <option value="computer-lab">Computer Lab</option>
+      <option value="printer">Printer</option>
+      <option value="cafeteria">Cafeteria</option>
+    </select>
+  </div>
+</div>
 
 <p id="building-status" role="status">Showing all buildings</p>
 <div class="resource-list">
@@ -124,6 +115,8 @@
 
 <section id="campus-map">
   <h2>Campus Map</h2>
+  <p>Choose a building to see its resources in the directory.</p>
+
   <div class="map-buildings">
 <button type="button" data-building="library">Library</button>
 <button type="button" data-building="science-hall">Science Hall</button>
@@ -150,13 +143,13 @@
 </div>
 <h3>Resource conditions</h3>
 
-<p>
+<p class="condition-row">
   <label for="favorable-bar">Favorable resources</label>
   <meter id="favorable-bar" min="0" max="3" value="0"></meter>
   <strong id="favorable-count">-</strong>
 </p>
 
-<p>
+<p class="condition-row">
   <label for="unfavorable-bar">Unfavorable resources</label>
   <meter id="unfavorable-bar" min="0" max="3" value="0"></meter>
   <strong id="unfavorable-count">-</strong>
