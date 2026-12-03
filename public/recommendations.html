@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recommendations | Campus Pulse</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav><a href="/">Campus Pulse</a></nav>
+  <main>
+    <h1>Find a campus resource</h1>
+    <form id="recommendation-form">
+      <label for="category">Category</label>
+      <select id="category" required></select>
+      <label for="building">Location</label>
+      <select id="building"><option value="">Any</option></select>
+      <label for="preference">Preferred condition</label>
+      <select id="preference" required></select>
+      <button type="submit" disabled>Find matches</button>
+    </form>
+    <p id="recommendation-status" role="status">Loading options…</p>
+    <ol id="recommendation-results"></ol>
+  </main>
+  <script src="/recommendations.js" defer></script>
+</body>
+</html>

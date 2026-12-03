@@ -75,3 +75,29 @@ Login and registration share 10 attempts per IP per 15 minutes. Logout has a sep
 ## Pending integration
 
 Karim owns the users, resources, reports, and votes schema. When it is ready, the team can reuse the pool for parameterized queries and grant the application account only the permissions those queries require. The session response and CSRF header contract are unchanged.
+
+## Reporting and recommendations
+
+Load `database/schema.sql` into the configured MySQL database before loading the session
+table or resource seed. The resources table uses the category values
+`study-area`, `computer-lab`, `printer`, and `cafeteria`. The resource seed
+on the directory branch should use these same values.
+
+- `GET /api/resources/:id/reports` returns the estimated status, available
+  conditions, and report history. Use the report's `active` field to show the
+  latest valid reports separately from expired history. Render comments as text.
+- `POST /api/resources/:id/reports` accepts `{ "condition": "Quiet", "comment": "Optional text" }`.
+- `PUT /api/reports/:id/vote` accepts `{ "vote": "confirm" }` or `dispute` and
+  returns the new counts. Both write endpoints use the session and CSRF token
+  from `GET /api/session`. After a write, fetch the report list again to update
+  history and the estimated status.
+- `GET /api/recommendation-options` returns the category conditions and active
+  buildings. `GET /api/recommendations` accepts `category`, `preference` and
+  an optional `building` query parameter. An empty building means Any. The form
+  is available at `/recommendations.html`.
+
+The shared estimator is in `reports/status.js`. Each active report's weight
+decreases linearly with age and is adjusted by its confirms and disputes.
+Recommendation scores use the share of weighted reports matching the
+preferred condition. Scores tied at zero place resources with current
+observations before resources whose status is Unknown.

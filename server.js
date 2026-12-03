@@ -5,18 +5,21 @@ const { createSessionMiddleware } = require("./auth/session");
 const { jsonError } = require("./auth/access");
 const { mountPhaseOneRoutes } = require("./auth/routes");
 const { readDatabaseConfig, createDatabasePool } = require("./database/pool");
+const { mountReportRoutes } = require("./reports/routes");
 const { createMySQLSessionStore } = require("./database/session-store");
 
 function createApp({
   secret = process.env.SESSION_SECRET,
   production = process.env.NODE_ENV === "production",
-  sessionStore
+  sessionStore,
+  pool
 } = {}) {
   const app = express();
   app.disable("x-powered-by");
   app.use(express.static(path.join(__dirname, "public")));
   app.use(createSessionMiddleware({ secret, store: sessionStore, production }));
   mountPhaseOneRoutes(app, { production });
+  mountReportRoutes(app, pool);
 
   app.use("/api", (req, res) => jsonError(res, 404, "NOT_FOUND", "API endpoint not found."));
   app.use((error, req, res, next) => {
@@ -44,7 +47,7 @@ async function startServer() {
 
   try {
     if (pool) sessionStore = await createMySQLSessionStore(pool);
-    const server = createApp({ sessionStore }).listen(port, "127.0.0.1");
+    const server = createApp({ sessionStore, pool }).listen(port, "127.0.0.1");
     await once(server, "listening");
     console.log(`Campus Pulse is running at http://127.0.0.1:${server.address().port}`);
     console.log(sessionStore ? "Sessions use MySQL." : "Sessions use local development memory.");
