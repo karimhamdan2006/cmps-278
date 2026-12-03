@@ -41,73 +41,8 @@
       </div>
 
       <p id="building-status" role="status">Showing all buildings</p>
-      <div class="resource-list">
-        <article class="resource-card" data-category="study-area" data-building="library">
-          <h3>Library Quiet Room</h3>
-          <p>Study Area · Library</p>
-          <p>A quiet space with individual desks and power outlets.</p>
-        </article>
-
-        <article class="resource-card" data-category="computer-lab" data-building="science-hall">
-          <h3>Science Open Lab</h3>
-          <p>Computer Lab · Science Hall</p>
-          <p>A shared lab with 24 computers for coursework.</p>
-        </article>
-
-        <article class="resource-card" data-category="printer" data-building="library">
-          <h3>Library Print Station</h3>
-          <p>Printer · Library</p>
-          <p>A self-service printer near the entrance.</p>
-
-          <details>
-            <summary>View printer details</summary>
-            <p><strong>Features:</strong> Black-and-white and double-sided printing</p>
-            <p><strong>Estimated status:</strong> Unknown</p>
-            <div class="printer-detail-layout">
-              <div class="printer-reports">
-                <p><small>Sample reports for the preview</small></p>
-
-                <h4>Recent reports</h4>
-                <ul>
-                  <li><strong>Working</strong> · 10 minutes ago - Printed two pages successfully.</li>
-                </ul>
-
-                <div id="sample-vote">
-                  <p><small>Voting preview · votes reset on refresh</small></p>
-                  <button type="button" data-vote="confirm" aria-pressed="false">Confirm</button>
-                  <button type="button" data-vote="dispute" aria-pressed="false">Dispute</button>
-                  <p id="sample-vote-count" role="status">0 confirms · 0 disputes</p>
-                </div>
-
-                <h4>Report history</h4>
-                <ul>
-                  <li><strong>Busy</strong> · 3 hours ago - There was a queue.</li>
-                </ul>
-              </div>
-
-              <form id="printer-report-form">
-                <h4>Report printer condition</h4>
-
-                <label for="printer-condition">Condition</label>
-                <select id="printer-condition" name="condition" required>
-                  <option value="">Choose a condition</option>
-                  <option value="Working">Working</option>
-                  <option value="Busy">Busy</option>
-                  <option value="Out of Order">Out of Order</option>
-                </select>
-
-                <p>
-                  <label for="printer-comment">Comment (optional)</label><br>
-                  <textarea id="printer-comment" name="comment" rows="3"></textarea>
-                </p>
-
-                <button type="submit">Preview report</button>
-                <p id="printer-report-preview" role="status"></p>
-              </form>
-            </div>
-          </details>
-        </article>
-      </div>
+      <p id="directory-status" role="status">Loading resources…</p>
+      <div class="resource-list"></div>
       <p id="no-results" hidden>No resources match your filters.</p>
     </section>
 
@@ -124,7 +59,7 @@
 
     <section id="dashboard">
       <h2>Dashboard</h2>
-      <p id="dashboard-status" role="status">Showing sample dashboard data.</p>
+      <p id="dashboard-status" role="status">Loading dashboard…</p>
       <div class="dashboard-stats">
         <div class="dashboard-stat">
           <strong id="resource-count">-</strong>
@@ -153,6 +88,46 @@
         <strong id="unfavorable-count">-</strong>
       </p>
     </section>
-    <script src="script.js"></script>
+    <template id="resource-template">
+      <article class="resource-card">
+        <div class="resource-heading">
+          <h3></h3>
+          <span class="resource-status"></span>
+        </div>
+        <p class="resource-location"></p>
+        <p class="resource-description"></p>
+        <details>
+          <summary>View details</summary>
+          <p class="resource-features"></p>
+          <p class="estimated-status"></p>
+          <p class="detail-status" role="status"></p>
+          <div class="resource-detail-layout" hidden>
+            <div>
+              <h4>Recent reports</h4>
+              <ul class="recent-reports"></ul>
+              <h4>Report history</h4>
+              <ul class="report-history"></ul>
+            </div>
+            <div>
+              <p class="report-access"></p>
+              <form class="resource-report-form" hidden>
+                <h4>Report a condition</h4>
+                <label>
+                  Condition
+                  <select name="condition" required></select>
+                </label>
+                <label>
+                  Comment (optional)
+                  <textarea name="comment" rows="3" maxlength="500"></textarea>
+                </label>
+                <button type="submit">Submit report</button>
+              </form>
+            </div>
+          </div>
+        </details>
+      </article>
+    </template>
+
+    <script type="module" src="script.js"></script>
   </body>
 </html>

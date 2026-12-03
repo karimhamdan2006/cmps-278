@@ -161,14 +161,13 @@ section {
 }
 
 
-.printer-detail-layout {
+.resource-detail-layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   align-items: start;
 }
 
-#printer-report-form,
 .resource-report-form {
   padding: 16px;
   background-color: #faf2eb;
@@ -182,7 +181,6 @@ section {
   margin-top: 16px;
 }
 
-#printer-report-form h4,
 .resource-report-form h4 {
   margin-top: 0;
 }
@@ -192,8 +190,6 @@ section {
   margin-bottom: 12px;
 }
 
-#printer-condition,
-#printer-comment,
 .resource-report-form select,
 .resource-report-form textarea {
   display: block;
@@ -208,7 +204,6 @@ section {
   max-width: 100%;
 }
 
-#printer-report-form button,
 .resource-report-form button {
   padding: 9px 14px;
   background-color: #702b3b;
@@ -219,7 +214,14 @@ section {
   cursor: pointer;
 }
 
-#sample-vote button {
+.report-votes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 12px;
+}
+
+.report-votes button {
   padding: 8px 14px;
   background-color: white;
   border: 1px solid #702b3b;
@@ -229,7 +231,7 @@ section {
   cursor: pointer;
 }
 
-#sample-vote button[aria-pressed="true"] {
+.report-votes button[aria-pressed="true"] {
   background-color: #702b3b;
   color: white;
 }
@@ -372,7 +374,7 @@ section {
 
 @media (max-width: 650px) {
   .resource-list,
-  .printer-detail-layout {
+  .resource-detail-layout {
     grid-template-columns: 1fr;
   }
 }

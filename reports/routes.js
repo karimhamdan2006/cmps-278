@@ -1,5 +1,5 @@
 const express = require("express");
-const { jsonError, requireAuth } = require("../auth/access");
+const { jsonError, requireAuth, sessionUser } = require("../auth/access");
 const { requireCsrf } = require("../auth/session");
 const { validateId } = require("../auth/validation");
 const { conditions, freshnessMinutes, estimateStatus, recommend } = require("./status");
@@ -42,11 +42,62 @@ async function readReports(pool, filter, params) {
   }));
 }
 
+function isActiveReport(category, report) {
+  return report.ageMinutes < freshnessMinutes && conditions[category].includes(report.condition);
+}
+
+async function readActiveResources(pool) {
+  const [resources] = await pool.execute(
+    "SELECT id, name, category, building, description, features FROM resources WHERE active = TRUE ORDER BY id");
+  const reports = await readReports(pool,
+    `r.created_at >= CURRENT_TIMESTAMP(3) - INTERVAL ${freshnessMinutes} MINUTE
+     AND EXISTS (SELECT 1 FROM resources s WHERE s.id = r.resource_id AND s.active = TRUE)`, []);
+  const reportsByResource = new Map(resources.map(resource => [resource.id, []]));
+
+  for (const report of reports) {
+    reportsByResource.get(report.resourceId)?.push(report);
+  }
+
+  return resources.map(resource => {
+    const active = reportsByResource.get(resource.id).filter(report => isActiveReport(resource.category, report));
+    const { status } = estimateStatus(resource.category, active);
+    return { ...resource, status, reportCount: active.length };
+  });
+}
+
 function mountReportRoutes(app, pool) {
   function requireDatabase(req, res, next) {
     if (pool) return next();
     return jsonError(res, 503, "DATABASE_UNAVAILABLE", "MySQL is required for this feature.");
   }
+
+  app.get("/api/resources", requireDatabase, async (req, res) => {
+    res.set("Cache-Control", "no-store");
+    const resources = await readActiveResources(pool);
+    res.json({ resources });
+  });
+
+  app.get("/api/dashboard", requireDatabase, async (req, res) => {
+    res.set("Cache-Control", "no-store");
+    const resources = await readActiveResources(pool);
+    const summary = {
+      activeResources: resources.length,
+      activeReports: 0,
+      observedResources: 0,
+      favorable: 0,
+      unfavorable: 0
+    };
+
+    for (const resource of resources) {
+      const options = conditions[resource.category];
+      summary.activeReports += resource.reportCount;
+      if (resource.reportCount > 0) summary.observedResources++;
+      if (resource.status === options[0]) summary.favorable++;
+      if (resource.status === options[options.length - 1]) summary.unfavorable++;
+    }
+
+    res.json(summary);
+  });
 
   app.get("/api/resources/:id/reports", requireDatabase, async (req, res) => {
     const id = validateId(req.params.id);
@@ -57,9 +108,22 @@ function mountReportRoutes(app, pool) {
 
     const reports = await readReports(pool, "r.resource_id = ?", [id]);
     const { status } = estimateStatus(resource.category, reports);
+    const user = sessionUser(req);
+    const votes = new Map();
+    if (user) {
+      const [rows] = await pool.execute(
+        "SELECT v.report_id AS id, v.vote FROM votes v JOIN reports r ON r.id = v.report_id WHERE r.resource_id = ? AND v.user_id = ?",
+        [id, user.id]);
+      for (const row of rows) votes.set(row.id, row.vote);
+    }
+
     const history = reports.map(report => ({
-      ...report, active: report.ageMinutes < freshnessMinutes && conditions[resource.category].includes(report.condition)
+      ...report,
+      active: isActiveReport(resource.category, report),
+      expired: report.ageMinutes >= freshnessMinutes,
+      myVote: votes.get(report.id) ?? null
     }));
+    res.set("Cache-Control", "no-store");
     res.json({ status, conditions: conditions[resource.category], reports: history });
   });
 
