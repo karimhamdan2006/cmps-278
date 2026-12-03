@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Campus Pulse</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/auth.css">
+  <script src="/account.js" type="module"></script>
+</head>
+<body>
+  <nav aria-label="Campus navigation">
+    <a href="/#directory">Directory</a>
+    <a href="/#campus-map">Campus Map</a>
+    <a href="/#dashboard">Dashboard</a>
+  </nav>
+  <main>
+    <h1>Sign in</h1>
+    <form method="post" id="account-form" data-action="login">
+      <label>Email <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="account-status" role="status"></p>
+    <p><a href="/register">Create an account</a></p>
+    <button id="sign-out" type="button" hidden>Sign out</button>
+  </main>
+</body>
+</html>
