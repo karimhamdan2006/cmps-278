@@ -1,4 +1,22 @@
-import { loadSession, writeJson } from "./session-client.js";
+import { bindAction, loadSession, writeJson } from "./session-client.js";
+
+const signOut = document.getElementById("nav-signout");
+const accountStatus = document.getElementById("account-status");
+signOut.addEventListener("click", bindAction(signOut, accountStatus, async () => {
+  accountStatus.hidden = false;
+  await writeJson("/api/auth/logout", "POST", {});
+  window.location.reload();
+}));
+
+loadSession().then(({ user }) => {
+  document.getElementById("nav-signin").hidden = Boolean(user);
+  document.getElementById("nav-register").hidden = Boolean(user);
+  document.getElementById("nav-admin").hidden = user?.role !== "admin";
+  signOut.hidden = !user;
+}).catch(error => {
+  accountStatus.hidden = false;
+  accountStatus.textContent = error.message;
+});
 
 const searchInput = document.getElementById("resource-search");
 const categoryFilter = document.getElementById("category-filter");

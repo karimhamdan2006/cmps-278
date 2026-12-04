@@ -1,5 +1,4 @@
--- Run as a database administrator after creating the campus_pulse database.
-USE campus_pulse;
+-- Select the application's database before running this file.
 
 CREATE TABLE IF NOT EXISTS sessions (
   session_id VARCHAR(128) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,

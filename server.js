@@ -3,7 +3,7 @@ const path = require("node:path");
 const express = require("express");
 const { createSessionMiddleware } = require("./auth/session");
 const { jsonError } = require("./auth/access");
-const { mountPhaseOneRoutes } = require("./auth/routes");
+const { mountAccountRoutes } = require("./auth/routes");
 const { readDatabaseConfig, createDatabasePool } = require("./database/pool");
 const { mountReportRoutes } = require("./reports/routes");
 const { createMySQLSessionStore } = require("./database/session-store");
@@ -11,14 +11,16 @@ const { createMySQLSessionStore } = require("./database/session-store");
 function createApp({
   secret = process.env.SESSION_SECRET,
   production = process.env.NODE_ENV === "production",
+  trustProxy = production && Boolean(process.env.RAILWAY_ENVIRONMENT_ID) ? 1 : false,
   sessionStore,
   pool
 } = {}) {
   const app = express();
   app.disable("x-powered-by");
+  app.set("trust proxy", trustProxy);
   app.use(express.static(path.join(__dirname, "public")));
   app.use(createSessionMiddleware({ secret, store: sessionStore, production }));
-  mountPhaseOneRoutes(app, { production });
+  mountAccountRoutes(app, { production, pool });
   mountReportRoutes(app, pool);
 
   app.use("/api", (req, res) => jsonError(res, 404, "NOT_FOUND", "API endpoint not found."));
@@ -43,13 +45,14 @@ async function startServer() {
   const config = readDatabaseConfig();
   const pool = config && createDatabasePool(config);
   const port = process.env.PORT || 3000;
+  const host = process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1";
   let sessionStore;
 
   try {
     if (pool) sessionStore = await createMySQLSessionStore(pool);
-    const server = createApp({ sessionStore, pool }).listen(port, "127.0.0.1");
+    const server = createApp({ sessionStore, pool }).listen(port, host);
     await once(server, "listening");
-    console.log(`Campus Pulse is running at http://127.0.0.1:${server.address().port}`);
+    console.log(`Campus Pulse is listening on ${host}:${server.address().port}`);
     console.log(sessionStore ? "Sessions use MySQL." : "Sessions use local development memory.");
   } catch (error) {
     try {

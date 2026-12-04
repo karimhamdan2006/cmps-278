@@ -16,9 +16,9 @@
   </nav>
   <main>
     <h1>Administration</h1>
-    <p>Resource changes and report moderation require the database integration.</p>
     <button id="sign-out" type="button">Sign out</button>
     <p id="session-status" role="status"></p>
+    <p id="record-status" role="status"></p>
     <div class="admin-grid">
       <form method="post" data-action="create">
         <h2>Add resource</h2>
@@ -41,7 +41,7 @@
       <form method="post" data-action="edit">
         <h2>Edit resource</h2>
         <p>Fill in the fields you want to update. Leave the others blank.</p>
-        <label>Resource ID <input name="id" inputmode="numeric" pattern="[1-9][0-9]*" required></label>
+        <label>Resource <select name="id" required></select></label>
         <label>Name <input name="name" maxlength="120"></label>
         <label>Category
           <select name="category">
@@ -60,13 +60,14 @@
       </form>
       <form method="post" data-action="deactivate">
         <h2>Deactivate resource</h2>
-        <label>Resource ID <input name="id" inputmode="numeric" pattern="[1-9][0-9]*" required></label>
+        <label>Resource <select name="id" required></select></label>
         <button type="submit">Deactivate</button>
         <p role="status"></p>
       </form>
       <form method="post" data-action="moderate">
         <h2>Moderate report</h2>
-        <label>Report ID <input name="id" inputmode="numeric" pattern="[1-9][0-9]*" required></label>
+        <label>Report <select name="id" required></select></label>
+        <p id="report-preview"></p>
         <label>Action
           <select name="action" required>
             <option value="">Choose an action</option>

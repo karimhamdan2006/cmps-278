@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const { randomBytes } = require("node:crypto");
 const { once } = require("node:events");
 const test = require("node:test");
-const { readDatabaseConfig } = require("../database/pool");
+const { createDatabasePool, readDatabaseConfig } = require("../database/pool");
 const { createMySQLSessionStore } = require("../database/session-store");
 const { createApp } = require("../server");
 
@@ -20,6 +20,10 @@ test("database settings allow memory mode or require complete application creden
   assert.equal(readDatabaseConfig({ ...env, DB_PORT: "3307" }).port, 3307);
   assert.throws(() => readDatabaseConfig({ ...env, DB_PORT: "65536" }), /DB_PORT/);
   assert.throws(() => readDatabaseConfig({ ...env, DB_PASSWORD: "REPLACE_WITH_VALUE" }), /DB_PASSWORD/);
+  assert.equal(readDatabaseConfig({ ...env, DB_PUBLIC_KEY_PATH: " mysql.pem " }).publicKeyPath, "mysql.pem");
+  assert.equal(readDatabaseConfig({ ...env, DB_PUBLIC_KEY: " key " }).publicKey, "key");
+  assert.throws(() => readDatabaseConfig({ ...env, DB_PUBLIC_KEY: "key", DB_PUBLIC_KEY_PATH: "mysql.pem" }), /Set only one/);
+  assert.throws(() => createDatabasePool({ ...readDatabaseConfig(env), publicKey: "wrong format" }), /RSA public key/);
 });
 
 test("the persistent store uses the supplied pool without creating tables", async () => {

@@ -8,16 +8,21 @@
   </head>
 
   <body>
-    <nav>
+    <nav aria-label="Campus navigation">
       <a href="#directory">Directory</a>
       <a href="#campus-map">Campus Map</a>
       <a href="#dashboard">Dashboard</a>
       <a href="/recommendations.html">Recommendations</a>
+      <a id="nav-signin" href="/signin">Sign In</a>
+      <a id="nav-register" href="/register">Register</a>
+      <a id="nav-admin" href="/admin" hidden>Admin Panel</a>
+      <button id="nav-signout" type="button" hidden>Sign Out</button>
     </nav>
 
     <header class="page-heading">
       <h1>Campus Pulse</h1>
       <p>Find study spaces, computer labs, printers, and places to eat.</p>
+      <p id="account-status" role="status" hidden></p>
     </header>
 
     <section id="directory">

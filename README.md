@@ -1,103 +1,97 @@
-# Campus Pulse
+﻿# Campus Pulse
 
-Campus Pulse is a CMPS 278 group project. The current branch contains the Express application, authentication pages, security middleware, and MySQL session infrastructure. Account creation, sign-in, and administrator writes still return HTTP 503 while the application schema is being developed.
+Campus Pulse is a CMPS 278 project for finding campus resources using recent reports, community votes, and recommendations. It uses Node.js 22, Express, vanilla JavaScript, and MySQL 8.4.
 
-## Local setup on Windows
+## Local setup
 
-Use Node.js 22, npm, and MySQL Community Server 8.4. The local instructions use MySQL 8.4.13 and PowerShell. Run the following from the repository root.
+From a clean checkout, run `npm ci`. On Windows PowerShell, use `npm.cmd` if script execution policy blocks `npm`. Start the MySQL service, then open a MySQL administrator session from the repository root so the relative `SOURCE` paths resolve. Enter the administrator password at the client prompt.
 
-```powershell
-node --version
-npm.cmd --version
-Get-Service MySQL84
-npm.cmd ci
+```text
+mysql --user=root --password
 ```
 
-### Create the session table and application account
-
-Use a MySQL administrator for this one-time setup. The client prompts for the root password. Enter it privately at the prompt and keep it out of commands and application configuration. Adjust the executable path if your MySQL installation is elsewhere.
-
-```powershell
-& 'C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe' --user=root --password
-```
-
-Run these commands at the MySQL prompt. Run `CREATE USER` once. MySQL displays the generated application password in the local terminal. Save it privately for `DB_PASSWORD` in the next step.
+On Windows, use the full path to `mysql.exe` if it is missing from PATH, for example `C:/Program Files/MySQL/MySQL Server 8.4/bin/mysql.exe`.
 
 ```sql
 CREATE DATABASE IF NOT EXISTS campus_pulse CHARACTER SET utf8mb4;
+USE campus_pulse;
+SOURCE database/schema.sql
 SOURCE database/session-storage.sql
-
-CREATE USER 'campus_pulse_app'@'127.0.0.1' IDENTIFIED BY RANDOM PASSWORD;
-GRANT SELECT, INSERT, UPDATE, DELETE
-  ON campus_pulse.sessions TO 'campus_pulse_app'@'127.0.0.1';
-SHOW GRANTS FOR 'campus_pulse_app'@'127.0.0.1';
-EXIT;
+SELECT COUNT(*) AS existing_resources FROM resources;
 ```
 
-The grants cover reading, creating, refreshing, and removing session records. The app account has no schema privileges. The SQL file creates only the session table.
+Run the seed once on an empty directory. If the query returns a nonzero count, inspect the existing resources before deciding whether anything needs to be added. The seed inserts 12 rows.
 
-### Configure and start
-
-Copy the example to `.env` the first time. The PowerShell command below generates a cryptographically random session secret and writes it directly to the ignored file without printing it.
-
-```powershell
-if (Test-Path -LiteralPath .env) { throw '.env already exists' }
-Copy-Item -LiteralPath .env.example -Destination .env
-$campusPulseSecret = node -p "require('node:crypto').randomBytes(32).toString('hex')"
-if ($LASTEXITCODE -ne 0) { throw 'Could not generate session secret' }
-try {
-    $campusPulseConfig = (Get-Content -Raw -LiteralPath .env).Replace('REPLACE_WITH_RANDOM_SECRET', $campusPulseSecret)
-    Set-Content -LiteralPath .env -Value $campusPulseConfig -Encoding ascii -NoNewline
-} finally {
-    Remove-Variable campusPulseSecret,campusPulseConfig -ErrorAction SilentlyContinue
-}
+```sql
+SOURCE database/seed-resources.sql
 ```
 
-Open `.env` in your editor and replace `REPLACE_WITH_APPLICATION_PASSWORD` with the generated **application** password. Quote the value if it contains a `#` or whitespace. The example uses host `127.0.0.1`, port `3306`, database `campus_pulse`, and user `campus_pulse_app`. Keep real environment files private.
+Use the existing local application user. For a fresh installation where the user does not exist, run `CREATE USER 'campus_pulse_app'@'127.0.0.1' IDENTIFIED BY RANDOM PASSWORD;` once and save the generated password privately. The following grants also extend an existing account without changing its password.
 
-```powershell
-npm.cmd run check:db
-npm.cmd start
+```sql
+GRANT SELECT, INSERT, UPDATE, DELETE ON campus_pulse.sessions TO 'campus_pulse_app'@'127.0.0.1';
+GRANT SELECT, INSERT ON campus_pulse.users TO 'campus_pulse_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON campus_pulse.resources TO 'campus_pulse_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON campus_pulse.reports TO 'campus_pulse_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON campus_pulse.votes TO 'campus_pulse_app'@'127.0.0.1';
 ```
 
-**Optional troubleshooting.** If the connection reports `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED`, set `DB_PUBLIC_KEY_PATH` in `.env` to a readable copy of the server's trusted `public_key.pem`. Use only the public key. On Windows, the MySQL data directory may require administrator access to copy it to a location your account can read.
+For a new installation, copy `.env.example` to `.env` and fill in the database settings and a stable, random session secret of at least 32 bytes. Keep the values private. Reuse an existing `.env` if it already points at this database.
 
-The database check connects using the application account and creates, reads, refreshes, and deletes a randomly named test session. It uses no campus data. On startup, Express verifies that it can reach the session table, then listens at http://127.0.0.1:3000. Open `/signin` or `/register` to view the account pages. Use Ctrl+C to stop the server.
+For local TCP connections using MySQL's default `caching_sha2_password` authentication, pin the server's RSA public key so a restart or cache miss does not cause `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED`. Obtain a trusted copy of the server's `public_key.pem` from the database administrator, or run `SHOW GLOBAL STATUS LIKE 'Caching_sha2_password_rsa_public_key';` over an existing trusted connection to that server. Save only the returned PEM public key in `mysql-server-public.pem` and set `DB_PUBLIC_KEY_PATH=mysql-server-public.pem` in `.env`. Both files are ignored. Refresh the pin if the server key changes. The pin protects the password exchange; local TCP queries themselves are not encrypted by RSA.
 
-For a quick local UI preview, launch with only a randomly generated `SESSION_SECRET` and omit all `DB_*` settings. This uses the in-memory development session store. Partial database configuration fails startup, and production requires a persistent session store.
+```text
+npm test
+npm run check:db
+npm start
+```
 
-## Tests and rate limits
+The DB check creates, reads, refreshes, and removes a temporary session. Open http://127.0.0.1:3000. With no `DB_*` values, local development can start with in-memory sessions and show the pages. Application operations require MySQL.
 
-Run `npm.cmd test` for the database-independent tests. They use a local Express test server and require no MySQL credentials.
+### Provision the first administrator
 
-Login and registration share 10 attempts per IP per 15 minutes. Logout has a separate limit of 30 per IP per 15 minutes. Creating an anonymous session is limited to 30 per IP per minute. Existing sessions can still read `GET /api/session` to obtain their CSRF token. Throttled requests return HTTP 429 and a `Retry-After` header. Counters are in process memory and reset on restart. The loopback server uses Express's default proxy configuration. Review trusted proxy settings when configuring deployment.
+Register a dedicated account through `/register` so the application hashes the password. In a private MySQL administrator session, locate that account and verify its ID, name, and email. Substitute the verified ID and registered email in the second statement. The runtime application account has no permission to update user roles.
 
-## Pending integration
+```sql
+USE campus_pulse;
+SELECT id, name, email, role FROM users WHERE email = 'admin@example.edu';
+UPDATE users SET role = 'admin'
+  WHERE id = 123 AND email = 'admin@example.edu' AND role = 'user';
+SELECT ROW_COUNT() AS promoted_accounts;
+```
 
-Karim owns the users, resources, reports, and votes schema. When it is ready, the team can reuse the pool for parameterized queries and grant the application account only the permissions those queries require. The session response and CSRF header contract are unchanged.
+Confirm one row was promoted. Sign out if the account is already signed in, then sign back in to establish an admin session.
 
-## Reporting and recommendations
+## Railway setup
 
-Load `database/schema.sql` into the configured MySQL database before loading the session
-table or resource seed. The resources table uses the category values
-`study-area`, `computer-lab`, `printer`, and `cafeteria`. The resource seed
-on the directory branch should use these same values.
+Use the existing Express and MySQL services in the same environment. Select the configured Railway database in the MySQL client and run both schema files and the one-time resource seed in that database. The SQL files use the current database. If using a separate runtime account, grant the same table permissions shown above with the Railway database and runtime account names.
 
-- `GET /api/resources/:id/reports` returns the estimated status, available
-  conditions, and report history. Use the report's `active` field to show the
-  latest valid reports separately from expired history. Render comments as text.
-- `POST /api/resources/:id/reports` accepts `{ "condition": "Quiet", "comment": "Optional text" }`.
-- `PUT /api/reports/:id/vote` accepts `{ "vote": "confirm" }` or `dispute` and
-  returns the new counts. Both write endpoints use the session and CSRF token
-  from `GET /api/session`. After a write, fetch the report list again to update
-  history and the estimated status.
-- `GET /api/recommendation-options` returns the category conditions and active
-  buildings. `GET /api/recommendations` accepts `category`, `preference` and
-  an optional `building` query parameter. An empty building means Any. The form
-  is available at `/recommendations.html`.
+Set `NODE_ENV=production` and a stable private `SESSION_SECRET` on the Express service. Let Railway supply `PORT` and use `npm start` as the start command.
 
-The shared estimator is in `reports/status.js`. Each active report's weight
-decreases linearly with age and is adjusted by its confirms and disputes.
-Recommendation scores use the share of weighted reports matching the
-preferred condition. Scores tied at zero place resources with current
-observations before resources whose status is Unknown.
+| Express setting | Railway MySQL service variable |
+| --- | --- |
+| `DB_HOST` | `MYSQLHOST` (private hostname) |
+| `DB_PORT` | `MYSQLPORT` |
+| `DB_NAME` | `MYSQLDATABASE` |
+| `DB_USER` | `MYSQLUSER`, or the restricted runtime user |
+| `DB_PASSWORD` | `MYSQLPASSWORD`, or the restricted runtime user's private password |
+
+Use Railway's service reference variables for the values from MySQL. After deployment, open the public HTTPS domain and check that sign-in survives navigation, report submission succeeds, and the dashboard updates. The Git and Railway ignore files exclude local environment and key files from the normal upload workflow.
+
+For Railway MySQL, obtain that database server's RSA public key over a trusted administrator connection using the same status query. Set `DB_PUBLIC_KEY` on the Express service to the complete multiline PEM, including its begin and end lines. Use the Railway database's own public key and keep the application and database in the same private network. The application accepts either `DB_PUBLIC_KEY` or `DB_PUBLIC_KEY_PATH`.
+
+On Railway, production listens on `0.0.0.0` and trusts one proxy hop for the public HTTP edge. Serve the app through that HTTPS edge and keep direct app access limited to trusted services. The production session cookie is Secure, HttpOnly, and SameSite=Lax. Test registration, sign-in, an authenticated report, and logout through the public HTTPS URL.
+
+Deploy from the reviewed Git revision or a clean export of it. For CLI uploads, keep the default ignore behavior. Git and Railway ignore local environment files and key files. Package the submission ZIP from tracked source after reviewing the file list.
+
+## Reports and verification
+
+The directory, dashboard, reports, and recommendation options use same-origin JSON endpoints. Writes use the CSRF header from `GET /api/session`. Login and registration share a limit of 10 attempts per IP per 15 minutes. The limits use process memory.
+
+The estimator weights observations by freshness and votes. Reports expire at 120 minutes for current estimates and remain in history. Recommendations explain their scores using the weighted share of the requested condition.
+
+For acceptance testing, use two regular accounts and one administrator. Check invalid login, signed-out report rejection, invalid conditions, duplicate reporting, self-vote rejection, changing a vote, and recommendation order. In a disposable test database, use a 121-minute-old report to check that it remains in history while the current estimate becomes Unknown. Verify live dashboard updates, map filters, mobile layout, and resource and report administration.
+
+## Submission package
+
+After committing the reviewed release, export the approved commit as a ZIP using `git archive --format=zip --output=../Campus-Pulse.zip HEAD`. Include the GitHub link, the public application URL, the contribution spreadsheet, and the 15–20 minute recording or a shareable link. The source archive should include the SQL scripts, tests, lockfile, README, and placeholder `.env.example`.

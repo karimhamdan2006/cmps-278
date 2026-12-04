@@ -19,7 +19,8 @@ nav {
   border-radius: 12px;
 }
 
-nav a {
+nav a,
+#nav-signout {
   padding: 4px 0;
   color: white;
   font-weight: bold;
@@ -27,7 +28,16 @@ nav a {
   text-underline-offset: 4px;
 }
 
-nav a:hover {
+#nav-signout {
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+nav a:hover,
+#nav-signout:hover {
   text-decoration: underline;
 }
 
@@ -166,6 +176,10 @@ section {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   align-items: start;
+}
+
+.resource-detail-layout[hidden] {
+  display: none;
 }
 
 .resource-report-form {

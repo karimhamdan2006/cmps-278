@@ -1,0 +1,8 @@
+.env
+.env.*
+*.env
+.envrc
+*.pem
+*.key
+node_modules/
+.git/

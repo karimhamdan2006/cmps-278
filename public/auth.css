@@ -3,9 +3,9 @@ main {
   max-width: 30rem;
   margin: 2rem auto;
   padding: 1rem;
-  border: 1px solid #b9ccbf;
-  border-radius: 8px;
-  background: #f1f7f3;
+  border: 1px solid #cbd8e5;
+  border-radius: 12px;
+  background: white;
 }
 
 label {
@@ -23,8 +23,8 @@ input {
 
 button {
   padding: .5rem 1rem;
-  border: 1px solid #59745e;
+  border: 1px solid #142d46;
   border-radius: 6px;
-  background: #e2eedc;
-  color: #18291d;
+  background: #142d46;
+  color: white;
 }
